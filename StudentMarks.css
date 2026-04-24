@@ -1,0 +1,207 @@
+:root {
+    --primary: #4e73df;
+    --primary-hover: #2e59d9;
+    --success: #1cc88a;
+    --danger: #e74a3b;
+    --dark: #2c3e50;
+    --light-bg: #f4f7f6;
+    --sidebar-bg: #1a237e;
+    --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body { 
+    font-family: 'Poppins', 'Segoe UI', sans-serif; 
+    display: flex; 
+    background: var(--light-bg); 
+    min-height: 100vh;
+}
+
+/* --- SIDEBAR (Wahi same jo aapne manga) --- */
+.sidebar {
+    width: 260px;
+    background: var(--sidebar-bg);
+    color: white;
+    padding: 2rem 1.5rem;
+    position: fixed; /* Taake scroll karne pe sidebar wahi rahe */
+    height: 100vh;
+    box-shadow: 4px 0 15px rgba(0,0,0,0.1);
+}
+
+.sidebar h3 {
+    font-size: 1.4rem;
+    margin-bottom: 2.5rem;
+    text-align: center;
+    font-weight: 700;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding-bottom: 1.5rem;
+}
+
+.sidebar ul { list-style: none; }
+.sidebar ul li { margin-bottom: 0.8rem; }
+.sidebar ul li a {
+    color: #cbd5e0;
+    text-decoration: none;
+    font-size: 1rem;
+    display: block;
+    padding: 12px 18px;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+.sidebar ul li a:hover {
+    background: rgba(255,255,255,0.1);
+    color: white;
+    transform: translateX(8px);
+}
+
+/* --- MAIN CONTENT AREA (Professional Spacing) --- */
+.main-container {
+    margin-left: 280px; /* Sidebar ki jagah chori hai */
+    padding: 40px;
+    display: flex;
+    gap: 35px; /* Form aur Result ke darmiyan space */
+    max-width: 1300px;
+    width: 100%;
+    align-items: flex-start;
+}
+
+.card {
+    background: white;
+    padding: 35px;
+    border-radius: 20px;
+    box-shadow: var(--card-shadow);
+    flex: 1;
+    border: 1px solid rgba(0,0,0,0.02);
+}
+
+/* --- FORM SECTION --- */
+.form-section h3 { 
+    color: var(--dark); 
+    font-size: 1.5rem;
+    margin-bottom: 25px; 
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.form-section h3::before {
+    content: '';
+    width: 5px;
+    height: 25px;
+    background: var(--primary);
+    border-radius: 10px;
+}
+
+.input-group { margin-bottom: 20px; }
+.input-group label { 
+    display: block; 
+    font-size: 13px; 
+    margin-bottom: 8px; 
+    color: #6c757d; 
+    font-weight: 600; 
+    text-transform: uppercase;
+}
+
+.input-group input { 
+    width: 100%; 
+    padding: 12px 15px; 
+    border: 2px solid #edf2f7; 
+    border-radius: 10px; 
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.input-group input:focus { 
+    border-color: var(--primary); 
+    outline: none;
+    background: #fbfcfe;
+}
+
+/* --- RESULT CARD (Modern View) --- */
+.result-section { 
+    background: #ffffff; 
+    border-top: 6px solid var(--primary);
+    position: sticky;
+    top: 40px;
+}
+
+.school-header h2 { 
+    color: var(--dark); 
+    font-size: 22px; 
+    margin-bottom: 5px;
+    letter-spacing: 1px;
+}
+
+.student-info { 
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: #f8f9fc;
+    padding: 15px;
+    border-radius: 12px;
+    margin: 20px 0;
+}
+
+.info-item { font-size: 14px; color: #5a5c69; }
+.info-item strong { color: var(--dark); }
+
+.result-table { width: 100%; border-collapse: separate; border-spacing: 0 8px; }
+.result-table th { color: #858796; font-weight: 600; padding: 12px; text-align: left; }
+.result-table td { 
+    background: #fff; 
+    padding: 15px 12px; 
+    border-top: 1px solid #eee;
+    border-bottom: 1px solid #eee;
+}
+.result-table tr td:first-child { border-left: 1px solid #eee; border-top-left-radius: 8px; border-bottom-left-radius: 8px; }
+.result-table tr td:last-child { border-right: 1px solid #eee; border-top-right-radius: 8px; border-bottom-right-radius: 8px; }
+
+/* Summary Widgets */
+.summary-box { 
+    display: grid; 
+    grid-template-columns: repeat(3, 1fr);
+    background: var(--dark); 
+    border-radius: 15px; 
+    padding: 20px; 
+    gap: 15px; 
+    margin-top: 25px;
+}
+
+.sum-item h4 { font-size: 20px; margin-top: 4px; }
+
+.final-status { 
+    margin-top: 25px; 
+    font-size: 24px; 
+    color: var(--success);
+    background: rgba(28, 200, 138, 0.1);
+    border: 2px solid var(--success);
+}
+
+.print-btn { 
+    background: var(--primary); 
+    box-shadow: 0 4px 15px rgba(78, 115, 223, 0.3);
+    margin-top: 20px;
+    height: 50px;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+    width: 5.5rem;
+}
+
+/* Mobile Responsive */
+@media (max-width: 992px) {
+    .main-container { flex-direction: column; margin-left: 0; padding: 20px; }
+    .sidebar { display: none; }
+}
+@media print {
+    /* 1. Sidebar, Form, Footer aur Buttons ko hide karein */
+    .sidebar, 
+    .form-section, 
+    .main-footer, 
+    .print-btn,
+    h3 { 
+        display: none !important; 
+    }
+}

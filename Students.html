@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Students</title>
+    <link rel="stylesheet" href="student.css">
+</head>
+<body>
+    <div class="sidebar">
+        <h3>School Panel</h3>
+        <ul>
+            <li><a href="Dashboard.html">Dashboard</a></li>
+            <li><a href="Students.html">Student</a></li>
+            <li><a href="Fees.html">Fees</a></li>
+            <li><a href="Attandence.html">Attendance</a></li>
+            <li><a href="StudentMarks.html">Student Marks</a></li>
+        </ul>
+    </div>
+    <div class="main-content">
+        <h2>Students</h2>
+        <!-- Student Registration Form (Modern Card Look) -->
+<div id="studentForm" style="
+    margin-bottom: 30px; 
+    padding: 25px; 
+    background: #ffffff; 
+    border-radius: 12px; 
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08); 
+    display: flex; 
+    gap: 15px; 
+    flex-wrap: wrap; 
+    align-items: center; 
+    border: 1px solid #eef2f7;
+">
+    <!-- ID Input -->
+    <input type="number" id="stdID" placeholder="ID" style="flex: 0.3; min-width: 60px; padding: 12px; border: 2px solid #e0e6ed; border-radius: 8px; outline: none; font-size: 14px;" onfocus="this.style.borderColor='#3498db'" onblur="this.style.borderColor='#e0e6ed'">
+    
+    <!-- Name Input -->
+    <input type="text" id="stdName" placeholder="Student Name" style="flex: 1.5; min-width: 180px; padding: 12px; border: 2px solid #e0e6ed; border-radius: 8px; outline: none; font-size: 14px;" onfocus="this.style.borderColor='#3498db'" onblur="this.style.borderColor='#e0e6ed'">
+    
+    <!-- Class Input -->
+    <input type="text" id="stdClass" placeholder="Class (e.g. 10th)" style="flex: 0.7; min-width: 100px; padding: 12px; border: 2px solid #e0e6ed; border-radius: 8px; outline: none; font-size: 14px;" onfocus="this.style.borderColor='#3498db'" onblur="this.style.borderColor='#e0e6ed'">
+    
+    <!-- Contact Input -->
+    <input type="text" id="stdContact" placeholder="Contact (+92...)" style="flex: 1; min-width: 150px; padding: 12px; border: 2px solid #e0e6ed; border-radius: 8px; outline: none; font-size: 14px;" onfocus="this.style.borderColor='#3498db'" onblur="this.style.borderColor='#e0e6ed'">
+    
+    <!-- Add Button -->
+    <button onclick="addStudent()" 
+        style="background: #3498db; color: white; border: none; padding: 12px 25px; cursor: pointer; border-radius: 8px; font-weight: 600; font-size: 14px; transition: all 0.3s ease; box-shadow: 0 4px 6px rgba(52, 152, 219, 0.2); flex: 0.5; min-width: 130px;" 
+        onmouseover="this.style.background='#2980b9'; this.style.transform='translateY(-2px)'" 
+        onmouseout="this.style.background='#3498db'; this.style.transform='translateY(0)'">
+        + Add Student
+    </button>
+</div>
+        <div class="search-container">
+    <input type="text" id="searchInput" placeholder="Search by Name or ID..." onkeyup="searchTable()">
+    <i class="search-icon">🔍</i>
+</div>
+        <table id="studentTable">
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Class</th>
+                <th>Contect</th>
+                <th>Action</th>
+            </tr>
+             <tr>
+                <td>1</td>
+                <td>Ishfaque</td>
+                <td>10th</td>
+                <td>92+ 3332222555</td>
+                <td>
+                    <button>Edit</button>
+                    <button>Delete</button>
+                </td>
+            </tr>
+        </table>
+    </div>
+   <script>
+function addStudent() {
+    let id = document.getElementById("stdID").value;
+    let name = document.getElementById("stdName").value;
+    let sClass = document.getElementById("stdClass").value;
+    let contact = document.getElementById("stdContact").value;
+
+    if(id == "" || name == "") {
+        alert("Please enter ID and Name");
+        return;
+    }
+
+    let table = document.getElementById("studentTable");
+    let row = table.insertRow(-1); // Nayi row table ke end mein add hogi
+
+    row.innerHTML = `
+        <td>${id}</td>
+        <td>${name}</td>
+        <td>${sClass}</td>
+        <td>${contact}</td>
+        <td>
+            <button style="background:#f1c40f; color:white; border:none; padding:5px 10px; border-radius:4px; cursor:pointer;">Edit</button>
+            <button style="background:#e74c3c; color:white; border:none; padding:5px 10px; border-radius:4px; cursor:pointer;">Delete</button>
+        </td>
+    `;
+
+    // Inputs clear karein
+    document.getElementById("stdID").value = "";
+    document.getElementById("stdName").value = "";
+    document.getElementById("stdClass").value = "";
+    document.getElementById("stdContact").value = "";
+}
+</script>
+
+</body>
+</html>

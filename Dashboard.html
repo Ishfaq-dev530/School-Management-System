@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <div class="sidebar">
+        <h3>School Panel</h3>
+        <ul>
+            <li><a href="Dashboard.html">Dashboard</a></li>
+            <li><a href="Students.html">Student</a></li>
+            <li><a href="Fees.html">Fees</a></li>
+            <li><a href="Attandence.html">Attendance</a></li>
+            <li><a href="StudentMarks.html">Student Marks</a></li>
+        </ul>
+    </div>
+    <div class="Main-content">
+        <h2>Dashboard</h2>
+        <div class="cards">
+            <div class="card">
+                <h3>Total Students</h3>
+                <p id="totalStudents">0</p>
+            </div>
+            <div class="card">
+                <h3>Total Fees Collected</h3>
+                <p id="totalfees">0</p>
+            </div>
+            <div class="card">
+                <h3>Pending Fees</h3>
+                <p id="pendingfees">0</p>
+            </div>
+        </div>
+    </div>
+    
+    
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+    // 1. Data uthao (Maano tumne 'studentsList' aur 'feesList' keys use ki hain)
+    let students = JSON.parse(localStorage.getItem('studentsList')) || [];
+    let feesData = JSON.parse(localStorage.getItem('feesList')) || [];
+
+    // 2. Total Students Update
+    document.getElementById('totalStudents').innerText = students.length;
+
+    // 3. Fees Calculation
+    let collected = 0;
+    let pending = 0;
+
+    feesData.forEach(entry => {
+        // Maano entry mein { amount: 5000, status: 'Paid' } jaisa data hai
+        if (entry.status === "Paid") {
+            collected += parseFloat(entry.amount);
+        } else {
+            pending += parseFloat(entry.amount);
+        }
+    });
+
+    // 4. Dashboard par display karna
+    document.getElementById('totalFees').innerText = "Rs. " + collected.toLocaleString();
+    document.getElementById('pendingFees').innerText = "Rs. " + pending.toLocaleString();
+});
+
+    </script>
+</body>
+</html>

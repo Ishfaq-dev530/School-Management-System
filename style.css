@@ -1,0 +1,112 @@
+/* Basic Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #4d738d, #9b59b6);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    background: #fff;
+    padding: 2.5rem 2rem; /* Thoda top padding badha di label ke liye */
+    border-radius: 8px;
+    box-shadow: 0 10px 25px rgba(10, 10, 10, 0.2);
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+}
+
+h2 {
+    color: #0d066b;
+    margin-bottom: 2rem;
+    font-size: 1.8rem;
+}
+
+/* Form layout */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem; /* Gap badha diya taake labels ko jagah mile */
+    justify-content: center;
+    align-items: center;
+}
+
+/* Input group for floating labels */
+.input-group {
+    position: relative;
+    width: 100%;
+}
+
+/* Input fields styling */
+.input-group input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    outline: none;
+    transition: 0.3s;
+    font-size: 1rem;
+    background: transparent;
+    margin: 15px;
+}
+
+/* Input focus effect */
+.input-group input:focus {
+    border-color: #9b59b6;
+    box-shadow: 0 0 8px rgba(155, 89, 182, 0.2);
+}
+
+.input-group label {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #888;
+    pointer-events: none;
+    transition: 0.3s ease all;
+    background: #fff; /* Taki line ke upar label saaf dikhe */
+    padding: 0 5px;
+}
+
+/* Floating effect: Jab focus ho ya text likha hua ho */
+.input-group input:focus ~ label,
+.input-group input:valid ~ label {
+    top: 0;
+    font-size: 0.85rem;
+    color: #9b59b6;
+    font-weight: bold;
+}
+
+/* Button styling */
+button {
+    padding: 12px;
+    background: #9b59b6;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    margin-top: 10px;
+    width: 50%;
+}
+
+button:hover {
+    background: #8e44ad;
+}
+
+/* Responsive check */
+@media (max-width: 480px) {
+    .container {
+        margin: 20px;
+    }
+}

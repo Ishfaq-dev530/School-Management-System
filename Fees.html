@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fees</title>
+    <link rel="stylesheet" href="fees.css">
+</head>
+<body>
+    <div class="sidebar">
+        <h3>School Panel</h3>
+        <ul>
+            <li><a href="Dashboard.html">Dashboard</a></li>
+            <li><a href="Students.html">Student</a></li>
+            <li><a href="Fees.html">Fees</a></li>
+            <li><a href="Attandence.html">Attendance</a></li>
+            <li><a href="StudentMarks.html">Student Marks</a></li>
+        </ul>
+    </div>
+  <div class="main-content">
+    <h2>Fees Management</h2>
+  <div class="add-fee-form" style="
+    margin-bottom: 30px; 
+    padding: 25px; 
+    background: #ffffff; 
+    border-radius: 12px; 
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08); 
+    display: flex; 
+    gap: 15px; 
+    flex-wrap: wrap; 
+    align-items: center; 
+    border: 1px solid #eef2f7;
+">
+    <input type="text" id="stdName" placeholder="Student Name" style="flex: 2; min-width: 200px; padding: 12px 15px; border: 2px solid #e0e6ed; border-radius: 8px; outline: none; transition: 0.3s; font-size: 14px;" onfocus="this.style.borderColor='#3498db'" onblur="this.style.borderColor='#e0e6ed'">
+    
+    <input type="text" id="stdMonth" placeholder="Month (e.g. April 2026)" style="flex: 1; min-width: 150px; padding: 12px 15px; border: 2px solid #e0e6ed; border-radius: 8px; outline: none; font-size: 14px;" onfocus="this.style.borderColor='#3498db'" onblur="this.style.borderColor='#e0e6ed'">
+    
+    <input type="number" id="stdAmount" placeholder="Amount" style="flex: 0.5; min-width: 100px; padding: 12px 15px; border: 2px solid #e0e6ed; border-radius: 8px; outline: none; font-size: 14px;" onfocus="this.style.borderColor='#3498db'" onblur="this.style.borderColor='#e0e6ed'">
+    
+    <select id="stdStatus" style="flex: 0.5; min-width: 120px; padding: 12px 15px; border: 2px solid #e0e6ed; border-radius: 8px; background: white; cursor: pointer; outline: none; font-size: 14px;">
+        <option value="Paid">Paid</option>
+        <option value="Unpaid">Unpaid</option>
+    </select>
+    
+    <button onclick="addFee()" 
+        style="background: #1abc9c; color: white; border: none; padding: 12px 30px; cursor: pointer; border-radius: 8px; font-weight: 600; font-size: 15px; transition: all 0.3s ease; box-shadow: 0 4px 6px rgba(26, 188, 156, 0.2);" 
+        onmouseover="this.style.background='#16a085'; this.style.transform='translateY(-2px)'" 
+        onmouseout="this.style.background='#1abc9c'; this.style.transform='translateY(0)'">
+        Add Record
+    </button>
+</div>       <!-- ... purana header ... -->
+
+
+    <div class="search-container">
+    <input type="text" id="searchInput" placeholder="Search by Name or ID..." onkeyup="searchTable()">
+    <i class="search-icon">🔍</i>
+</div>
+
+    <table id="feesTable">
+        <thead>
+            <tr>
+                <th>Student Name</th>
+                <th>Month</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Ishfaque</td>
+                <td>April 2026</td>
+                <td class="amount">Rs. 5,000</td>
+                <td><span class="badge paid">Paid</span></td>
+                <td><button class="btn-receipt">Receipt</button></td>
+            </tr>
+            <tr>
+                <td>Ali Khan</td>
+                <td>April 2026</td>
+                <td class="amount">Rs. 5,000</td>
+                <td><span class="badge unpaid">Unpaid</span></td>
+                <td><button class="btn-pay">Pay Now</button></td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+<script>
+    
+function addFee() {
+    // 1. Inputs se data uthayein
+    let name = document.getElementById("stdName").value;
+    let month = document.getElementById("stdMonth").value;
+    let amount = document.getElementById("stdAmount").value;
+    let status = document.getElementById("stdStatus").value;
+
+    if(name == "" || amount == "") {
+        alert("Please fill name and amount!");
+        return;
+    }
+
+    // 2. Table ka reference lein
+    let table = document.getElementById("feesTable").getElementsByTagName('tbody')[0];
+
+    // 3. Nayi row banayein
+    let newRow = table.insertRow();
+
+    // 4. Cells (Columns) bharein
+    newRow.innerHTML = `
+        <td>${name}</td>
+        <td>${month}</td>
+        <td class="amount">Rs. ${amount}</td>
+        <td><span class="badge ${status.toLowerCase()}">${status}</span></td>
+        <td><button class="${status == 'Paid' ? 'btn-receipt' : 'btn-pay'}">${status == 'Paid' ? 'Receipt' : 'Pay Now'}</button></td>
+    `;
+
+    // 5. Form clear kardein
+    document.getElementById("stdName").value = "";
+    document.getElementById("stdAmount").value = "";
+}
+
+
+</script>
+</body>
+</html>
